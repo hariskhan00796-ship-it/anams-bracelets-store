@@ -1,11 +1,13 @@
 #!/usr/bin/env python
 import os
 import sys
+from pathlib import Path
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "shop_backend.settings")
-
-from django.core.management import execute_from_command_line
+from dotenv import load_dotenv
 
 if __name__ == "__main__":
-    execute_from_command_line(sys.argv)
+    load_dotenv(Path(__file__).resolve().parent / ".env.local")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "shop_backend.settings")
+    from django.core.management import execute_from_command_line
 
+    execute_from_command_line(sys.argv)
